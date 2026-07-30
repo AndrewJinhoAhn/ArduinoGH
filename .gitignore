@@ -16,3 +16,5 @@ obj/
 Thumbs.db
 .DS_Store
 dist/
+firmware/**/build/
+firmware/**/build_pico2/
