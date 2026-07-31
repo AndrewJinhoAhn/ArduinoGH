@@ -15,9 +15,9 @@ namespace Arduino
 
         protected override void RegisterInputParams(GH_InputParamManager pManager)
         {
-            pManager.AddGenericParameter("Connection", "D", "Arduino connection from the Device component", GH_ParamAccess.item);
-            pManager.AddIntegerParameter("Pin", "P", "Servo signal pin (2-13)", GH_ParamAccess.item, 9);
-            pManager.AddIntegerParameter("Angle", "A", "Angle 0-180", GH_ParamAccess.item, 90);
+            pManager.AddGenericParameter("Connection", "Dev", "Arduino connection from the Device component", GH_ParamAccess.item);
+            pManager.AddIntegerParameter("Pin", "Pin", "Servo signal pin (2-13)", GH_ParamAccess.item, 9);
+            pManager.AddIntegerParameter("Angle", "Angle", "Angle 0-180", GH_ParamAccess.item, 90);
         }
 
         protected override void RegisterOutputParams(GH_OutputParamManager pManager)

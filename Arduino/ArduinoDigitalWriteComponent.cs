@@ -15,9 +15,9 @@ namespace Arduino
 
         protected override void RegisterInputParams(GH_InputParamManager pManager)
         {
-            pManager.AddGenericParameter("Connection", "D", "Arduino connection from the Device component", GH_ParamAccess.item);
-            pManager.AddIntegerParameter("Pin", "P", "Digital pin number", GH_ParamAccess.item, 13);
-            pManager.AddBooleanParameter("State", "S", "true = HIGH, false = LOW", GH_ParamAccess.item, false);
+            pManager.AddGenericParameter("Connection", "Dev", "Arduino connection from the Device component", GH_ParamAccess.item);
+            pManager.AddIntegerParameter("Pin", "Pin", "Digital pin number", GH_ParamAccess.item, 13);
+            pManager.AddBooleanParameter("State", "State", "true = HIGH, false = LOW", GH_ParamAccess.item, false);
         }
 
         protected override void RegisterOutputParams(GH_OutputParamManager pManager)

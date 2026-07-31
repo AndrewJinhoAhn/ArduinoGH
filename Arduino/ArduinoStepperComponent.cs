@@ -15,21 +15,21 @@ namespace Arduino
 
         protected override void RegisterInputParams(GH_InputParamManager pManager)
         {
-            pManager.AddGenericParameter("Connection", "D", "Connection from the Device component", GH_ParamAccess.item);
-            pManager.AddIntegerParameter("EN Pin", "EP", "Arduino pin wired to driver EN", GH_ParamAccess.item);
-            pManager.AddIntegerParameter("STEP Pin", "SP", "Arduino pin wired to driver STEP", GH_ParamAccess.item);
-            pManager.AddIntegerParameter("DIR Pin", "DP", "Arduino pin wired to driver DIR", GH_ParamAccess.item);
-            pManager.AddBooleanParameter("EN Value", "E", "Energize Motor(Value may be flipped depending on the driver)", GH_ParamAccess.item, false);
-            pManager.AddIntegerParameter("Target", "T", "Absolute target position in steps", GH_ParamAccess.item, 0);
-            pManager.AddBooleanParameter("DIR Value", "D", "Rotation direction", GH_ParamAccess.item, true);
-            pManager.AddIntegerParameter("Speed", "Sp", "Max speed in steps/s", GH_ParamAccess.item, 1000);
-            pManager.AddIntegerParameter("Accel", "Ac", "Acceleration in steps/s²", GH_ParamAccess.item, 2000);
+            pManager.AddGenericParameter("Connection", "Dev", "Connection from the Device component", GH_ParamAccess.item);
+            pManager.AddIntegerParameter("EN Pin", "EnPin", "Arduino pin wired to driver EN", GH_ParamAccess.item);
+            pManager.AddIntegerParameter("STEP Pin", "StepPin", "Arduino pin wired to driver STEP", GH_ParamAccess.item);
+            pManager.AddIntegerParameter("DIR Pin", "DirPin", "Arduino pin wired to driver DIR", GH_ParamAccess.item);
+            pManager.AddBooleanParameter("EN Value", "En", "Energize Motor(Value may be flipped depending on the driver)", GH_ParamAccess.item, false);
+            pManager.AddIntegerParameter("Target", "Target", "Absolute target position in steps", GH_ParamAccess.item, 0);
+            pManager.AddBooleanParameter("DIR Value", "Dir", "Rotation direction", GH_ParamAccess.item, true);
+            pManager.AddIntegerParameter("Speed", "Speed", "Max speed in steps/s", GH_ParamAccess.item, 1000);
+            pManager.AddIntegerParameter("Accel", "Accel", "Acceleration in steps/s²", GH_ParamAccess.item, 2000);
         }
 
         protected override void RegisterOutputParams(GH_OutputParamManager pManager)
         {
             pManager.AddBooleanParameter("OK", "OK", "True if the board acknowledged", GH_ParamAccess.item);
-            //pManager.AddIntegerParameter("Position", "P", "Current position (steps) reported by the board", GH_ParamAccess.item);
+            //pManager.AddIntegerParameter("Position", "Pos", "Current position (steps) reported by the board", GH_ParamAccess.item);
         }
 
         protected override void SolveInstance(IGH_DataAccess DA)

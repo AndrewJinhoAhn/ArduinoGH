@@ -16,16 +16,16 @@ namespace Arduino
 
         protected override void RegisterInputParams(GH_InputParamManager pManager)
         {
-            pManager.AddTextParameter("Port", "P", "Serial port, e.g. COM3", GH_ParamAccess.item);
-            pManager.AddIntegerParameter("Baud", "B", "Baud rate", GH_ParamAccess.item, 115200);
-            pManager.AddBooleanParameter("Connect", "C", "Open the connection", GH_ParamAccess.item, false);
-            pManager.AddBooleanParameter("Stepper Mode", "SM", "true = stepper board, false = I/O board", GH_ParamAccess.item, false);
+            pManager.AddBooleanParameter("Connect", "On", "Open the connection", GH_ParamAccess.item, false);
+            pManager.AddTextParameter("Port", "Port", "Serial port, e.g. COM3", GH_ParamAccess.item);
+            pManager.AddIntegerParameter("Baud", "Baud", "Baud rate", GH_ParamAccess.item, 115200);
+            pManager.AddBooleanParameter("Stepper Mode", "Stepper", "true = stepper board, false = I/O board", GH_ParamAccess.item, false);
         }
 
         protected override void RegisterOutputParams(GH_OutputParamManager pManager)
         {
-            pManager.AddGenericParameter("Connection", "D", "Wire this into I/O or Stepper components", GH_ParamAccess.item);
-            pManager.AddTextParameter("Status", "S", "Connection status / device ID / mode", GH_ParamAccess.item);
+            pManager.AddGenericParameter("Connection", "Dev", "Wire this into I/O or Stepper components", GH_ParamAccess.item);
+            pManager.AddTextParameter("Status", "Status", "Connection status / device ID / mode", GH_ParamAccess.item);
         }
 
         protected override void SolveInstance(IGH_DataAccess DA)
@@ -35,12 +35,12 @@ namespace Arduino
             bool connect = false;
             bool stepperMode = false;
 
-            if (!DA.GetData(0, ref port)) return;
-            DA.GetData(1, ref baud);
-            DA.GetData(2, ref connect);
+            DA.GetData(0, ref connect);
+            if (!DA.GetData(1, ref port)) return;
+            DA.GetData(2, ref baud);
             DA.GetData(3, ref stepperMode);
 
-            // 연결 해제 요청
+            // disconnect requested
             if (!connect)
             {
                 if (_conn != null) { _conn.Close(); _conn = null; }
@@ -49,14 +49,14 @@ namespace Arduino
                 return;
             }
 
-            // 포트가 바뀌었거나 끊겼으면 기존 것 정리
+            // clean up the existing connection if the port changed or dropped
             if (_conn != null && (!_conn.IsOpen || _conn.PortName != port))
             {
                 _conn.Close();
                 _conn = null;
             }
 
-            // 필요하면 새로 연결
+            // open a new connection if needed
             if (_conn == null)
             {
                 try
@@ -74,7 +74,7 @@ namespace Arduino
                 }
             }
 
-            // 역할(모드) 설정: 불이 바뀌었거나 아직 안 맞으면 보드에 MODE 전송
+            // Set role (mode): send MODE to the board if the toggle changed or does not match yet
             string desired = stepperMode ? "STEP" : "IO";
             if (_conn.Mode != desired)
                 _conn.SetMode(desired);
@@ -83,7 +83,7 @@ namespace Arduino
             DA.SetData(1, "Connected " + port + " : " + (_conn.DeviceId ?? "") + " [" + _conn.Mode + "]");
         }
 
-        // 컴포넌트 삭제/문서 닫힐 때 포트 정리
+        // clean up the port when the component is removed / the document closes
         public override void RemovedFromDocument(GH_Document document)
         {
             if (_conn != null) { _conn.Close(); _conn = null; }

@@ -15,13 +15,13 @@ namespace Arduino
 
         protected override void RegisterInputParams(GH_InputParamManager pManager)
         {
-            pManager.AddGenericParameter("Connection", "D", "Arduino connection from the Device component", GH_ParamAccess.item);
-            pManager.AddIntegerParameter("Pin", "P", "Digital pin number", GH_ParamAccess.item, 2);
+            pManager.AddGenericParameter("Connection", "Dev", "Arduino connection from the Device component", GH_ParamAccess.item);
+            pManager.AddIntegerParameter("Pin", "Pin", "Digital pin number", GH_ParamAccess.item, 2);
         }
 
         protected override void RegisterOutputParams(GH_OutputParamManager pManager)
         {
-            pManager.AddBooleanParameter("State", "S", "Pin state (true = HIGH)", GH_ParamAccess.item);
+            pManager.AddBooleanParameter("State", "State", "Pin state (true = HIGH)", GH_ParamAccess.item);
         }
 
         protected override void SolveInstance(IGH_DataAccess DA)

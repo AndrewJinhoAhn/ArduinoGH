@@ -18,3 +18,4 @@ Thumbs.db
 dist/
 firmware/**/build/
 firmware/**/build_pico2/
+

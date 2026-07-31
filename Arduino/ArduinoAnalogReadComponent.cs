@@ -15,13 +15,13 @@ namespace Arduino
 
         protected override void RegisterInputParams(GH_InputParamManager pManager)
         {
-            pManager.AddGenericParameter("Connection", "D", "Arduino connection from the Device component", GH_ParamAccess.item);
-            pManager.AddIntegerParameter("Pin", "P", "Analog pin (0 = A0 ... 5 = A5)", GH_ParamAccess.item, 0);
+            pManager.AddGenericParameter("Connection", "Dev", "Arduino connection from the Device component", GH_ParamAccess.item);
+            pManager.AddIntegerParameter("Pin", "Pin", "Analog pin (0 = A0 ... 5 = A5)", GH_ParamAccess.item, 0);
         }
 
         protected override void RegisterOutputParams(GH_OutputParamManager pManager)
         {
-            pManager.AddIntegerParameter("Value", "V", "Analog reading (0-1023)", GH_ParamAccess.item);
+            pManager.AddIntegerParameter("Value", "Value", "Analog reading (0-1023)", GH_ParamAccess.item);
         }
 
         protected override void SolveInstance(IGH_DataAccess DA)
@@ -32,7 +32,7 @@ namespace Arduino
             if (!DA.GetData(0, ref obj)) return;
             DA.GetData(1, ref pin);
 
-            // 제네릭 입력에서 ArduinoConnection 꺼내기 (GH가 래핑했을 수 있어 둘 다 대응)
+            // Extract ArduinoConnection from the generic input (GH may wrap it, so handle both)
             ArduinoConnection conn = obj as ArduinoConnection;
             if (conn == null && obj is GH_ObjectWrapper w) conn = w.Value as ArduinoConnection;
             if (conn == null || !conn.IsOpen)
@@ -47,8 +47,8 @@ namespace Arduino
                 return;
             }
 
-            string reply = conn.SendCommand("AR," + pin);   // 예: "AR,0"
-            // 기대 응답: AR,<pin>,<value>
+            string reply = conn.SendCommand("AR," + pin);   // e.g. "AR,0"
+            // expected reply: AR,<pin>,<value>
             if (reply != null && reply.StartsWith("AR,"))
             {
                 string[] parts = reply.Split(',');

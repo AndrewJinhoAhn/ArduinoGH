@@ -29,12 +29,12 @@ namespace Arduino
         public void Open()
         {
             _port.Open();
-            Thread.Sleep(2000);       // auto-reset 부팅 대기 (~2초)
+            Thread.Sleep(2000);       // wait for auto-reset boot (~2s)
             _port.DiscardInBuffer();
             DeviceId = SendCommand("ID?");   // WHOAMI
         }
 
-        // 명령 한 줄 보내고 응답 한 줄 받기. 포트 공유 위해 lock.
+        // Send one command and read one reply line; lock to share the port.
         public string SendCommand(string cmd)
         {
             lock (_lock)
@@ -53,7 +53,7 @@ namespace Arduino
             }
         }
 
-        public bool SetMode(string mode)   // "IO" 또는 "STEP"
+        public bool SetMode(string mode)   // "IO" or "STEP"
         {
             string r = SendCommand("MODE," + mode);
             Mode = mode;

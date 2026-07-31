@@ -15,9 +15,9 @@ namespace Arduino
 
         protected override void RegisterInputParams(GH_InputParamManager pManager)
         {
-            pManager.AddGenericParameter("Connection", "D", "Arduino connection from the Device component", GH_ParamAccess.item);
-            pManager.AddIntegerParameter("Pin", "P", "PWM pin (3,5,6,9,10,11 on Uno)", GH_ParamAccess.item, 9);
-            pManager.AddIntegerParameter("Value", "V", "PWM value 0-255", GH_ParamAccess.item, 0);
+            pManager.AddGenericParameter("Connection", "Dev", "Arduino connection from the Device component", GH_ParamAccess.item);
+            pManager.AddIntegerParameter("Pin", "Pin", "PWM pin (3,5,6,9,10,11 on Uno)", GH_ParamAccess.item, 9);
+            pManager.AddIntegerParameter("Value", "Value", "PWM value 0-255", GH_ParamAccess.item, 0);
         }
 
         protected override void RegisterOutputParams(GH_OutputParamManager pManager)
